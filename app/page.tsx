@@ -1,5 +1,7 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { Reveal } from '@/components/reveal'
+import { CountUp } from '@/components/count-up'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Droplets, Shield, Zap, Award, ArrowRight, CheckCircle2 } from 'lucide-react'
@@ -19,10 +21,10 @@ const features = [
 ]
 
 const stats = [
-  { value: '500+', label: 'Happy Customers' },
-  { value: '15+', label: 'Years Experience' },
-  { value: '99.9%', label: 'Customer Satisfaction' },
-  { value: '24/7', label: 'Customer Support' },
+  { to: 500, suffix: '+', decimals: 0, label: 'Happy Customers' },
+  { to: 15, suffix: '+', decimals: 0, label: 'Years Experience' },
+  { to: 97.8, suffix: '%', decimals: 1, label: 'Customer Satisfaction' },
+  { to: 24, suffix: '/7', decimals: 0, label: 'Customer Support' },
 ]
 
 export default function Home() {
@@ -43,11 +45,11 @@ export default function Home() {
             aria-hidden="true"
             width={520}
             height={650}
-            className="pointer-events-none select-none absolute -right-10 top-1/2 -translate-y-1/2 w-[340px] lg:w-[460px] opacity-10"
+            className="animate-float-slow pointer-events-none select-none absolute -right-10 top-1/2 -translate-y-1/2 w-[340px] lg:w-[460px] opacity-10"
           />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-            <div className="max-w-3xl">
+            <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-700">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-4 py-1.5 text-sm font-medium text-brand-50 backdrop-blur-sm">
                 <Droplets size={16} /> Trusted Water Solution in Lahore
               </span>
@@ -55,8 +57,8 @@ export default function Home() {
                 Clean Water, <span className="text-brand-200">Better Life</span>
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-brand-100/90 leading-relaxed max-w-2xl text-balance">
-                Aquafier delivers trusted water treatment solutions with advanced technology —
-                safe, pure water for your family and business across Lahore.
+                Aquafier delivers trusted water treatment solutions with advanced technology.
+                Safe, pure water for your family and business across Lahore.
               </p>
               <div className="mt-9 flex flex-col sm:flex-row gap-4">
                 <Link
@@ -77,7 +79,7 @@ export default function Home() {
           </div>
 
           {/* Wave divider */}
-          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+          <svg className="block w-full -mb-px text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
           </svg>
         </section>
@@ -89,9 +91,14 @@ export default function Home() {
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-2xl border border-brand-100 bg-brand-50/50 px-4 py-6 text-center"
+                  className="rounded-2xl border border-brand-100 bg-brand-50/50 px-4 py-6 text-center transition-shadow hover:shadow-md hover:shadow-brand-900/5"
                 >
-                  <h3 className="text-3xl md:text-4xl font-extrabold text-brand-700 mb-1">{s.value}</h3>
+                  <CountUp
+                    to={s.to}
+                    suffix={s.suffix}
+                    decimals={s.decimals}
+                    className="block text-3xl md:text-4xl font-extrabold text-brand-700 mb-1"
+                  />
                   <p className="text-sm text-slate-500">{s.label}</p>
                 </div>
               ))}
@@ -111,17 +118,16 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {features.map(({ icon: Icon, title, text }) => (
-                <div
-                  key={title}
-                  className="group rounded-2xl border border-slate-200 bg-white p-7 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/5"
-                >
-                  <div className="brand-gradient w-14 h-14 rounded-xl flex items-center justify-center mb-5 shadow-md shadow-brand-600/20">
-                    <Icon className="text-white" size={26} />
+              {features.map(({ icon: Icon, title, text }, i) => (
+                <Reveal key={title} delay={i * 100}>
+                  <div className="group h-full rounded-2xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/5">
+                    <div className="brand-gradient w-14 h-14 rounded-xl flex items-center justify-center mb-5 shadow-md shadow-brand-600/20 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+                      <Icon className="text-white" size={26} />
+                    </div>
+                    <h3 className="font-bold text-lg text-slate-900 mb-2">{title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{text}</p>
                   </div>
-                  <h3 className="font-bold text-lg text-slate-900 mb-2">{title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">{text}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -133,7 +139,7 @@ export default function Home() {
             <div>
               <span className="text-sm font-semibold uppercase tracking-wider text-brand-500">Complete Solutions</span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">
-                From testing to installation — we handle it all
+                From testing to installation, we handle it all
               </h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Whether you need a whole-house system, reverse osmosis for your kitchen, or commercial-grade
@@ -160,9 +166,9 @@ export default function Home() {
               <div className="brand-gradient rounded-3xl p-10 text-white shadow-xl shadow-brand-900/10">
                 <Droplets size={40} className="mb-4 opacity-90" />
                 <p className="text-2xl font-bold leading-snug">
-                  &ldquo;Pure water isn&rsquo;t a luxury — it&rsquo;s the foundation of a healthy home.&rdquo;
+                  &ldquo;Pure water isn&rsquo;t a luxury. It&rsquo;s the foundation of a healthy home.&rdquo;
                 </p>
-                <p className="mt-6 text-brand-100">— The Aquafier Promise</p>
+                <p className="mt-6 text-brand-100">The Aquafier Promise</p>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { CountUp } from '@/components/count-up'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CheckCircle2, Target, Eye, ArrowRight, Droplets } from 'lucide-react'
@@ -46,7 +47,7 @@ export default function About() {
               Dedicated to providing clean, safe water solutions to homes and businesses across Lahore since 2009.
             </p>
           </div>
-          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+          <svg className="block w-full -mb-px text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
           </svg>
         </section>
@@ -80,15 +81,15 @@ export default function About() {
               <div className="relative">
                 <div className="brand-gradient rounded-3xl p-10 text-white shadow-xl shadow-brand-900/10">
                   <Image src="/logo-icon.png" alt="Aquafier" width={90} height={112} className="mb-6 w-20 brightness-0 invert opacity-90" />
-                  <p className="text-5xl font-extrabold">15+</p>
+                  <CountUp to={15} suffix="+" className="block text-5xl font-extrabold" />
                   <p className="mt-1 text-xl text-brand-100">Years of Excellence</p>
                   <div className="mt-8 grid grid-cols-2 gap-6 border-t border-white/15 pt-8">
                     <div>
-                      <p className="text-3xl font-bold">500+</p>
+                      <CountUp to={500} suffix="+" className="block text-3xl font-bold" />
                       <p className="text-sm text-brand-100">Happy Customers</p>
                     </div>
                     <div>
-                      <p className="text-3xl font-bold">99.9%</p>
+                      <CountUp to={97.8} decimals={1} suffix="%" className="block text-3xl font-bold" />
                       <p className="text-sm text-brand-100">Satisfaction</p>
                     </div>
                   </div>

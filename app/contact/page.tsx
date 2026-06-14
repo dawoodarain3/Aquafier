@@ -2,7 +2,8 @@
 
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { Phone, Mail, MapPin, CheckCircle2, AlertCircle, Droplets } from 'lucide-react'
+import { Toast } from '@/components/toast'
+import { Phone, Mail, MapPin, Droplets } from 'lucide-react'
 import { useState } from 'react'
 
 export default function Contact() {
@@ -37,7 +38,6 @@ export default function Contact() {
       if (response.ok) {
         setStatus('success')
         form.reset()
-        setTimeout(() => setStatus('idle'), 6000)
       } else {
         setStatus('error')
       }
@@ -63,10 +63,10 @@ export default function Contact() {
             </span>
             <h1 className="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-balance">Get in Touch with Aquafier</h1>
             <p className="mt-4 text-xl text-brand-100/90 max-w-2xl">
-              Our water treatment experts are ready to help you find the perfect solution — serving customers all over Lahore.
+              Our water treatment experts are ready to help you find the perfect solution. We serve customers all over Lahore.
             </p>
           </div>
-          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+          <svg className="block w-full -mb-px text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
           </svg>
         </section>
@@ -93,7 +93,7 @@ export default function Contact() {
                 <h3 className="mt-5 text-lg font-bold text-slate-900">Phone</h3>
                 <p className="mt-1 text-sm text-slate-500">Call us for immediate assistance</p>
                 <a href="tel:+923392004842" className="mt-3 inline-block font-semibold text-brand-600 hover:text-brand-700">
-                  +92-339-2004842
+                  +92 339 2004842
                 </a>
               </div>
 
@@ -121,25 +121,6 @@ export default function Contact() {
                 Have a question about our water treatment solutions? Fill out the form and we&rsquo;ll get back to you shortly.
               </p>
             </div>
-
-            {status === 'success' && (
-              <div className="mb-8 flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-brand-800">
-                <CheckCircle2 className="mt-0.5 flex-shrink-0 text-brand-600" size={20} />
-                <div>
-                  <p className="font-semibold">Thank you for your message!</p>
-                  <p className="text-sm">We&rsquo;ve received your query and will respond within 24 hours.</p>
-                </div>
-              </div>
-            )}
-            {status === 'error' && (
-              <div className="mb-8 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">
-                <AlertCircle className="mt-0.5 flex-shrink-0 text-red-600" size={20} />
-                <div>
-                  <p className="font-semibold">Something went wrong.</p>
-                  <p className="text-sm">Please try again, or email us directly at aquafiersolution@gmail.com.</p>
-                </div>
-              </div>
-            )}
 
             <form onSubmit={handleSubmit} className="rounded-3xl border border-slate-200 bg-white p-8 md:p-10 shadow-sm">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -189,7 +170,7 @@ export default function Contact() {
               <div className="relative">
                 <h2 className="text-2xl sm:text-3xl font-bold mb-3">Need Immediate Assistance?</h2>
                 <p className="text-brand-100 mb-2">
-                  Call us at <a href="tel:+923392004842" className="font-semibold text-white underline">+92-339-2004842</a>{' '}
+                  Call us at <a href="tel:+923392004842" className="font-semibold text-white underline">+92 339 2004842</a>{' '}
                   or email <a href="mailto:aquafiersolution@gmail.com" className="font-semibold text-white underline">aquafiersolution@gmail.com</a>
                 </p>
                 <p className="text-sm text-brand-200">Available for consultations and inquiries all over Lahore.</p>
@@ -199,6 +180,18 @@ export default function Contact() {
         </section>
       </main>
       <Footer />
+
+      <Toast
+        open={status === 'success' || status === 'error'}
+        type={status === 'error' ? 'error' : 'success'}
+        title={status === 'error' ? 'Something went wrong' : 'Message sent!'}
+        message={
+          status === 'error'
+            ? 'Please try again, or email us at aquafiersolution@gmail.com.'
+            : "Thanks for reaching out. We'll respond within 24 hours."
+        }
+        onClose={() => setStatus('idle')}
+      />
     </>
   )
 }

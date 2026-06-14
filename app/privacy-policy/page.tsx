@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
             <h1 className="text-4xl font-extrabold tracking-tight text-white">Privacy Policy</h1>
             <p className="mt-3 text-brand-100">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
-          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+          <svg className="block w-full -mb-px text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
           </svg>
         </section>
@@ -138,7 +138,7 @@ export default function PrivacyPolicy() {
                 </p>
                 <div className="bg-slate-100 p-6 rounded-lg space-y-2">
                   <p><strong>Email:</strong> aquafiersolution@gmail.com</p>
-                  <p><strong>Phone:</strong> +92-339-2004842</p>
+                  <p><strong>Phone:</strong> +92 339 2004842</p>
                   <p><strong>Address:</strong> Multan Road, Lahore</p>
                   <p><strong>Website:</strong> www.aquafiersolution.com</p>
                 </div>

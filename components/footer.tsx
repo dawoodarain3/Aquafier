@@ -20,7 +20,7 @@ export function Footer() {
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-brand-200 max-w-sm">
               Your trusted partner in water treatment and purification solutions. Professional service with
-              cutting-edge technology for clean, safe water — serving all over Lahore.
+              cutting edge technology for clean, safe water, serving all over Lahore.
             </p>
             <div className="mt-6 space-y-3">
               <div className="flex items-center gap-3">
@@ -32,7 +32,7 @@ export function Footer() {
               <div className="flex items-center gap-3">
                 <Phone size={18} className="text-brand-300" />
                 <a href="tel:+923392004842" className="text-sm text-brand-100 transition-colors hover:text-white">
-                  +92-339-2004842
+                  +92 339 2004842
                 </a>
               </div>
               <div className="flex items-start gap-3">
@@ -87,7 +87,7 @@ export function Footer() {
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-brand-300 gap-3">
             <p>&copy; {currentYear} Aquafier. All rights reserved.</p>
-            <p>Trusted Water Solution — www.aquafiersolution.com</p>
+            <p>Trusted Water Solution, www.aquafiersolution.com</p>
           </div>
         </div>
       </div>

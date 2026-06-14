@@ -1,5 +1,6 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { Reveal } from '@/components/reveal'
 import { SchemaFAQ } from '@/components/schema-org'
 import { CheckCircle2, Home, Droplets, Waves, Sun, Filter, Building2, ArrowRight } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -16,10 +17,10 @@ type Product = {
   id: number
   name: string
   category: string
-  price: string
   icon: LucideIcon
   description: string
   features: string[]
+  image?: string // optional product photo, e.g. '/products/whole-house.jpg' (falls back to icon)
 }
 
 const products: Product[] = [
@@ -27,8 +28,8 @@ const products: Product[] = [
     id: 1,
     name: 'Premium Whole House Filter System',
     category: 'Filtration',
-    price: 'From $2,499',
     icon: Home,
+    // image: '/products/whole-house.jpg',
     description: 'Complete filtration system for your entire home. Removes sediment, chlorine, and contaminants.',
     features: [
       'Multi-stage filtration',
@@ -42,7 +43,6 @@ const products: Product[] = [
     id: 2,
     name: 'Reverse Osmosis Purification System',
     category: 'Purification',
-    price: 'From $1,299',
     icon: Droplets,
     description: 'Advanced reverse osmosis technology for ultra-pure drinking water. Perfect for kitchens.',
     features: [
@@ -57,7 +57,6 @@ const products: Product[] = [
     id: 3,
     name: 'Water Softener System',
     category: 'Treatment',
-    price: 'From $1,899',
     icon: Waves,
     description: 'Remove hard water minerals for softer skin and cleaner appliances. Residential and commercial.',
     features: [
@@ -72,7 +71,6 @@ const products: Product[] = [
     id: 4,
     name: 'UV Water Sterilization System',
     category: 'Purification',
-    price: 'From $799',
     icon: Sun,
     description: 'UV technology eliminates bacteria and viruses. Chemical-free water disinfection solution.',
     features: [
@@ -87,7 +85,6 @@ const products: Product[] = [
     id: 5,
     name: 'Carbon Filtration System',
     category: 'Filtration',
-    price: 'From $599',
     icon: Filter,
     description: 'Activated carbon filters remove chlorine, odors, and improve water taste throughout your home.',
     features: [
@@ -102,7 +99,6 @@ const products: Product[] = [
     id: 6,
     name: 'Commercial Water Treatment System',
     category: 'Commercial',
-    price: 'Custom Quote',
     icon: Building2,
     description: 'Heavy-duty systems designed for restaurants, offices, and large facilities. Customizable solutions.',
     features: [
@@ -146,10 +142,10 @@ export default function Products() {
             </span>
             <h1 className="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-balance">Water Treatment Products</h1>
             <p className="mt-4 text-xl text-brand-100/90 max-w-2xl">
-              Professional filtration and purification solutions for every need — from whole-house systems to point-of-use filters.
+              Professional filtration and purification solutions for every need, from whole house systems to point of use filters.
             </p>
           </div>
-          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+          <svg className="block w-full -mb-px text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
           </svg>
         </section>
@@ -157,48 +153,72 @@ export default function Products() {
         {/* Products Grid */}
         <section className="py-16 md:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-              {products.map((product) => {
+            <div className="mb-12 text-center">
+              <span className="text-sm font-semibold uppercase tracking-wider text-brand-500">Browse the Range</span>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">Find Your Perfect System</h2>
+              <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+                From compact under sink units to whole house and commercial systems. Explore our complete lineup.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {products.map((product, index) => {
                 const Icon = product.icon
                 return (
-                  <article
-                    key={product.id}
-                    className="group flex flex-col rounded-3xl border border-slate-200 bg-white overflow-hidden transition-all hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand-900/10"
-                  >
-                    {/* Card header banner */}
-                    <div className="relative brand-gradient h-40 flex items-center justify-center overflow-hidden">
-                      <div className="absolute -bottom-10 -right-8 w-40 h-40 bg-white/10 rounded-full" />
-                      <div className="absolute -top-12 -left-6 w-32 h-32 bg-white/10 rounded-full" />
-                      <Icon size={60} className="relative text-white drop-shadow-md" strokeWidth={1.5} />
-                      <span className="absolute top-4 left-4 rounded-full bg-white/15 ring-1 ring-white/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                        {product.category}
-                      </span>
-                    </div>
+                  <Reveal key={product.id} delay={(index % 3) * 90}>
+                    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/10">
+                      {/* Image area */}
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        {product.image ? (
+                          <Image
+                            src={product.image}
+                            alt={product.name}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="brand-gradient flex h-full w-full items-center justify-center overflow-hidden">
+                            <div className="absolute -bottom-10 -right-8 h-32 w-32 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-125" />
+                            <div className="absolute -top-12 -left-8 h-32 w-32 rounded-full bg-white/10" />
+                            <Icon
+                              size={76}
+                              strokeWidth={1.25}
+                              className="relative text-white/90 drop-shadow-md transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
+                            />
+                          </div>
+                        )}
+                        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur">
+                          {product.category}
+                        </span>
+                      </div>
 
-                    {/* Card body */}
-                    <div className="flex flex-1 flex-col p-7">
-                      <h3 className="text-xl font-bold text-slate-900 leading-snug">{product.name}</h3>
-                      <p className="mt-2 text-2xl font-extrabold text-brand-600">{product.price}</p>
-                      <p className="mt-3 text-sm text-slate-600 leading-relaxed">{product.description}</p>
+                      {/* Body */}
+                      <div className="flex flex-1 flex-col p-6">
+                        <h3 className="text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-brand-700">
+                          {product.name}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-2">{product.description}</p>
 
-                      <ul className="mt-5 space-y-2.5 flex-1">
-                        {product.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700">
-                            <CheckCircle2 size={18} className="text-brand-500 flex-shrink-0 mt-0.5" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
+                        <ul className="mt-4 flex-1 space-y-2">
+                          {product.features.slice(0, 3).map((feature) => (
+                            <li key={feature} className="flex items-start gap-2 text-sm text-slate-700">
+                              <CheckCircle2 size={16} className="mt-0.5 flex-shrink-0 text-brand-500" />
+                              <span className="line-clamp-1">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
 
-                      <Link
-                        href="/contact"
-                        className="brand-gradient group/btn mt-7 inline-flex items-center justify-center gap-2 w-full rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-md"
-                      >
-                        Request Quote
-                        <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-1" />
-                      </Link>
-                    </div>
-                  </article>
+                        <Link
+                          href="/contact"
+                          className="brand-gradient group/btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-lg hover:shadow-brand-600/30"
+                        >
+                          Request Quote
+                          <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-1" />
+                        </Link>
+                      </div>
+                    </article>
+                  </Reveal>
                 )
               })}
             </div>

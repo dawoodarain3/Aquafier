@@ -8,7 +8,7 @@ export function SchemaOrganization() {
     logo: 'https://aquafiersolution.com/logo-full.png',
     description: 'Professional water treatment, purification, and filtration solutions and services for homes and businesses in Lahore and across Pakistan.',
     url: 'https://aquafiersolution.com',
-    telephone: '+92-339-2004842',
+    telephone: '+92 339 2004842',
     email: 'aquafiersolution@gmail.com',
     address: {
       '@type': 'PostalAddress',
@@ -97,7 +97,7 @@ export function SchemaFAQ() {
         name: 'Do you offer emergency water treatment services?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, we offer 24/7 emergency water treatment and repair services. Call +92-339-2004842.',
+          text: 'Yes, we offer 24/7 emergency water treatment and repair services. Call +92 339 2004842.',
         },
       },
     ],

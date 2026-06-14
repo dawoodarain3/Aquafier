@@ -7,7 +7,7 @@ import Link from 'next/link'
 
 export const metadata = {
   title: 'Water Treatment Services - Aquafier | Installation, Maintenance & Testing',
-  description: 'Professional water treatment services in Lahore — installation, maintenance, water quality testing, and support. Expert technicians available 24/7.',
+  description: 'Professional water treatment services in Lahore covering installation, maintenance, water quality testing, and support. Expert technicians available 24/7.',
   keywords: 'water treatment services Lahore, water testing, installation services, maintenance services, water quality testing',
   alternates: { canonical: '/services' },
 }
@@ -54,32 +54,8 @@ const services: Service[] = [
 const steps = [
   { n: '1', title: 'Consultation', text: 'Free consultation to understand your water quality concerns and needs.' },
   { n: '2', title: 'Water Testing', text: 'Comprehensive analysis to identify contaminants and treatment needs.' },
-  { n: '3', title: 'Solution Design', text: 'Custom treatment plan with product recommendations and pricing.' },
+  { n: '3', title: 'Solution Design', text: 'Custom treatment design with the right product recommendations for you.' },
   { n: '4', title: 'Installation & Support', text: 'Professional installation followed by ongoing maintenance and support.' },
-]
-
-const plans = [
-  {
-    name: 'Basic Plan',
-    price: 'From $99',
-    period: '/month',
-    featured: false,
-    features: ['Quarterly filter replacement', 'System inspection', 'Phone support'],
-  },
-  {
-    name: 'Professional Plan',
-    price: 'From $199',
-    period: '/month',
-    featured: true,
-    features: ['Bi-monthly filter replacement', 'Monthly system inspection', 'Priority phone & email support', 'Annual water testing'],
-  },
-  {
-    name: 'Premium Plan',
-    price: 'From $299',
-    period: '/month',
-    featured: false,
-    features: ['Monthly filter replacement', 'Weekly system monitoring', '24/7 emergency support', 'Quarterly water testing', 'System upgrade discounts'],
-  },
 ]
 
 const reasons = [
@@ -104,10 +80,10 @@ export default function Services() {
             </span>
             <h1 className="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-balance">Water Treatment Services</h1>
             <p className="mt-4 text-xl text-brand-100/90 max-w-2xl">
-              Complete solutions from consultation to ongoing maintenance — delivered by certified experts across Lahore.
+              Complete solutions from consultation to ongoing maintenance, delivered by certified experts across Lahore.
             </p>
           </div>
-          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+          <svg className="block w-full -mb-px text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
           </svg>
         </section>
@@ -174,59 +150,8 @@ export default function Services() {
           </div>
         </section>
 
-        {/* Maintenance Plans */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-14">
-              <span className="text-sm font-semibold uppercase tracking-wider text-brand-500">Stay Protected</span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">Maintenance Plans</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-              {plans.map((plan) => (
-                <div
-                  key={plan.name}
-                  className={
-                    plan.featured
-                      ? 'relative rounded-3xl p-8 brand-gradient-deep text-white shadow-2xl shadow-brand-900/20 md:-mt-4 md:pb-12'
-                      : 'relative rounded-3xl p-8 bg-white border border-slate-200'
-                  }
-                >
-                  {plan.featured && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent-sea px-4 py-1 text-xs font-semibold text-white shadow">
-                      Most Popular
-                    </span>
-                  )}
-                  <h3 className={`font-bold text-xl ${plan.featured ? 'text-white' : 'text-slate-900'}`}>{plan.name}</h3>
-                  <p className="mt-3 flex items-baseline gap-1">
-                    <span className={`text-3xl font-extrabold ${plan.featured ? 'text-white' : 'text-brand-600'}`}>{plan.price}</span>
-                    <span className={plan.featured ? 'text-brand-100' : 'text-slate-500'}>{plan.period}</span>
-                  </p>
-                  <ul className="mt-6 space-y-3">
-                    {plan.features.map((f) => (
-                      <li key={f} className={`flex items-start gap-2.5 text-sm ${plan.featured ? 'text-brand-50' : 'text-slate-700'}`}>
-                        <CheckCircle2 size={18} className={`flex-shrink-0 mt-0.5 ${plan.featured ? 'text-brand-200' : 'text-brand-500'}`} />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/contact"
-                    className={
-                      plan.featured
-                        ? 'mt-8 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50'
-                        : 'mt-8 block rounded-xl border border-brand-200 px-4 py-3 text-center text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50'
-                    }
-                  >
-                    Choose Plan
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Why Our Services */}
-        <section className="bg-brand-50 py-16 md:py-24">
+        <section className="bg-white py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Why Choose Our Services</h2>
