@@ -43,7 +43,7 @@ export function CookieConsent() {
       <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200 overflow-hidden">
         <div className="p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <Cookie size={22} />
             </span>
             <h2 id="cookie-title" className="text-lg font-semibold text-slate-900">
@@ -54,7 +54,7 @@ export function CookieConsent() {
           <p id="cookie-desc" className="text-sm leading-relaxed text-slate-600">
             We use cookies to keep the site working, understand how it&apos;s used, and improve
             your experience. Choose how you&apos;d like to continue. Read more in our{' '}
-            <Link href="/privacy-policy" className="font-medium text-teal-600 underline hover:text-teal-700">
+            <Link href="/privacy-policy" className="font-medium text-brand-600 underline hover:text-brand-700">
               Privacy Policy
             </Link>
             .
@@ -63,7 +63,7 @@ export function CookieConsent() {
           <div className="mt-6 flex flex-col gap-3">
             <button
               onClick={() => handleChoice('all')}
-              className="w-full rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
+              className="brand-gradient w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-md"
             >
               Accept all cookies
             </button>

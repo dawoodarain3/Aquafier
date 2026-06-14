@@ -17,22 +17,28 @@ export function Header() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-slate-100">
+    <header className="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-md border-b border-brand-100 shadow-[0_1px_3px_rgba(22,38,63,0.04)]">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 hover:opacity-90 transition-opacity"
+          className="flex items-center gap-2.5 hover:opacity-90 transition-opacity"
           title="Aquafier - Water Treatment Solutions"
         >
           <Image
-            src="/logo-full.png"
+            src="/logo-icon.png"
             alt="Aquafier Logo"
-            width={180}
-            height={40}
-            className="h-11 w-auto"
+            width={48}
+            height={60}
+            className="h-12 w-auto"
             priority
           />
+          <span className="flex flex-col leading-none">
+            <span className="text-xl font-extrabold tracking-tight text-brand-700">AQUAFIER</span>
+            <span className="text-[10px] font-medium tracking-[0.18em] text-brand-400 uppercase">
+              Trusted Water Solution
+            </span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -41,14 +47,14 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-slate-600 hover:text-teal-600 font-medium transition-colors text-sm tracking-wide"
+              className="relative text-sm font-medium tracking-wide text-slate-700 transition-colors hover:text-brand-600 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-brand-500 after:transition-all hover:after:w-full"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="/contact"
-            className="px-6 py-2.5 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors font-semibold text-sm shadow-sm"
+            className="brand-gradient px-6 py-2.5 text-sm font-semibold text-white rounded-lg shadow-sm shadow-brand-600/20 transition-all hover:shadow-md hover:shadow-brand-600/30"
           >
             Contact Us
           </Link>
@@ -57,7 +63,7 @@ export function Header() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-700 hover:text-teal-600 transition-colors"
+          className="md:hidden text-brand-700 hover:text-brand-500 transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -65,13 +71,13 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="absolute top-20 left-0 right-0 bg-white border-t border-slate-100 md:hidden shadow-lg">
+          <div className="absolute top-20 left-0 right-0 bg-white border-t border-brand-100 md:hidden shadow-lg">
             <div className="px-4 py-4 space-y-1">
               {navLinks.slice(0, -1).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block text-slate-700 hover:text-teal-600 font-medium transition-colors py-2.5"
+                  className="block text-slate-700 hover:text-brand-600 font-medium transition-colors py-2.5"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
@@ -79,7 +85,7 @@ export function Header() {
               ))}
               <Link
                 href="/contact"
-                className="block px-6 py-2.5 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors font-semibold text-center mt-3"
+                className="block brand-gradient px-6 py-2.5 text-white rounded-lg font-semibold text-center mt-3"
                 onClick={() => setIsOpen(false)}
               >
                 Contact Us

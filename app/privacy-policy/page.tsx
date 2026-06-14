@@ -17,11 +17,15 @@ export default function PrivacyPolicy() {
       <Header />
       <main className="w-full">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-sky-50 to-white border-b border-slate-100 py-12">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl font-bold mb-4 text-slate-900">Privacy Policy</h1>
-            <p className="text-slate-600">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <section className="relative overflow-hidden brand-gradient-deep text-white">
+          <div className="absolute -top-24 -right-16 w-96 h-96 bg-brand-500/30 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white">Privacy Policy</h1>
+            <p className="mt-3 text-brand-100">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
+          <svg className="block w-full text-white" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+            <path d="M0 80h1440V32c-180 32-420 48-720 16C420 16 180 24 0 48v32Z" fill="currentColor" />
+          </svg>
         </section>
 
         {/* Content */}
