@@ -1,17 +1,24 @@
+'use client'
+
+import { useRef, useState } from 'react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Reveal } from '@/components/reveal'
-import { SchemaFAQ } from '@/components/schema-org'
-import { CheckCircle2, Home, Droplets, Waves, Sun, Filter, Building2, ArrowRight } from 'lucide-react'
+import {
+  CheckCircle2,
+  Home,
+  Droplets,
+  Waves,
+  Sun,
+  Filter,
+  Building2,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Link from 'next/link'
-
-export const metadata = {
-  title: 'Water Treatment Products - Aquafier | Filtration & Purification Systems',
-  description: 'Explore Aquafier water treatment products including filters, purification systems, RO, UV, and softeners. Professional solutions for clean water in Lahore.',
-  keywords: 'water treatment products, water filters, water purification systems, RO system Lahore, UV water purifier, water softener',
-  alternates: { canonical: '/products' },
-}
+import Image from 'next/image'
 
 type Product = {
   id: number
@@ -31,13 +38,7 @@ const products: Product[] = [
     icon: Home,
     // image: '/products/whole-house.jpg',
     description: 'Complete filtration system for your entire home. Removes sediment, chlorine, and contaminants.',
-    features: [
-      'Multi-stage filtration',
-      'Reduces chlorine taste and odor',
-      'Removes sediment and particles',
-      'Suitable for homes up to 3000 sqft',
-      '10-year warranty',
-    ],
+    features: ['Multi-stage filtration', 'Reduces chlorine taste and odor', 'Removes sediment and particles', 'Suitable for homes up to 3000 sqft', '10-year warranty'],
   },
   {
     id: 2,
@@ -45,13 +46,7 @@ const products: Product[] = [
     category: 'Purification',
     icon: Droplets,
     description: 'Advanced reverse osmosis technology for ultra-pure drinking water. Perfect for kitchens.',
-    features: [
-      '98% contaminant removal',
-      'Compact under-sink design',
-      'Easy filter replacement',
-      'Produces up to 50 gallons/day',
-      '5-year warranty',
-    ],
+    features: ['98% contaminant removal', 'Compact under-sink design', 'Easy filter replacement', 'Produces up to 50 gallons/day', '5-year warranty'],
   },
   {
     id: 3,
@@ -59,13 +54,7 @@ const products: Product[] = [
     category: 'Treatment',
     icon: Waves,
     description: 'Remove hard water minerals for softer skin and cleaner appliances. Residential and commercial.',
-    features: [
-      'Reduces calcium and magnesium',
-      'Extends appliance lifespan',
-      'Improves soap effectiveness',
-      'Compact design',
-      '7-year warranty',
-    ],
+    features: ['Reduces calcium and magnesium', 'Extends appliance lifespan', 'Improves soap effectiveness', 'Compact design', '7-year warranty'],
   },
   {
     id: 4,
@@ -73,13 +62,7 @@ const products: Product[] = [
     category: 'Purification',
     icon: Sun,
     description: 'UV technology eliminates bacteria and viruses. Chemical-free water disinfection solution.',
-    features: [
-      'UV sterilization technology',
-      'Kills 99.99% bacteria/viruses',
-      'Chemical-free operation',
-      'Low maintenance',
-      '3-year warranty',
-    ],
+    features: ['UV sterilization technology', 'Kills 99.99% bacteria/viruses', 'Chemical-free operation', 'Low maintenance', '3-year warranty'],
   },
   {
     id: 5,
@@ -87,13 +70,7 @@ const products: Product[] = [
     category: 'Filtration',
     icon: Filter,
     description: 'Activated carbon filters remove chlorine, odors, and improve water taste throughout your home.',
-    features: [
-      'Activated carbon technology',
-      'Improves taste and odor',
-      'Reduces chlorine',
-      'Easy maintenance',
-      '2-year warranty',
-    ],
+    features: ['Activated carbon technology', 'Improves taste and odor', 'Reduces chlorine', 'Easy maintenance', '2-year warranty'],
   },
   {
     id: 6,
@@ -101,13 +78,7 @@ const products: Product[] = [
     category: 'Commercial',
     icon: Building2,
     description: 'Heavy-duty systems designed for restaurants, offices, and large facilities. Customizable solutions.',
-    features: [
-      'High-capacity treatment',
-      'Scalable design',
-      'Custom configuration',
-      'Industrial-grade equipment',
-      'Extended warranty',
-    ],
+    features: ['High-capacity treatment', 'Scalable design', 'Custom configuration', 'Industrial-grade equipment', 'Extended warranty'],
   },
 ]
 
@@ -122,15 +93,27 @@ const benefits = [
 
 const faqs = [
   { q: 'Which product is best for my home?', a: 'It depends on your water quality concerns. We recommend a free water quality test to determine your specific needs. Contact us for a consultation.' },
-  { q: 'How often do filters need replacement?', a: 'Filter replacement depends on usage and water quality. Most filters last 6-12 months. We provide a maintenance schedule with your system.' },
+  { q: 'How often do filters need replacement?', a: 'Filter replacement depends on usage and water quality. Most filters last 6 to 12 months. We provide a maintenance schedule with your system.' },
   { q: 'Do you offer installation services?', a: 'Yes, professional installation is included with all product purchases. Our certified technicians ensure proper setup and operation.' },
-  { q: 'What warranty coverage is included?', a: 'All products come with manufacturer warranties ranging from 2-10 years, depending on the system. Extended warranty options are also available.' },
+  { q: 'What warranty coverage is included?', a: 'All products come with manufacturer warranties ranging from 2 to 10 years, depending on the system. Extended warranty options are also available.' },
 ]
 
+const PER_PAGE = 9
+
 export default function Products() {
+  const [page, setPage] = useState(1)
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  const totalPages = Math.ceil(products.length / PER_PAGE)
+  const visible = products.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+
+  const goTo = (next: number) => {
+    setPage(next)
+    gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <>
-      <SchemaFAQ />
       <Header />
       <main className="w-full">
         {/* Hero Section */}
@@ -152,7 +135,7 @@ export default function Products() {
 
         {/* Products Grid */}
         <section className="py-16 md:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div ref={gridRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
             <div className="mb-12 text-center">
               <span className="text-sm font-semibold uppercase tracking-wider text-brand-500">Browse the Range</span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">Find Your Perfect System</h2>
@@ -162,7 +145,7 @@ export default function Products() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {products.map((product, index) => {
+              {visible.map((product, index) => {
                 const Icon = product.icon
                 return (
                   <Reveal key={product.id} delay={(index % 3) * 90}>
@@ -210,7 +193,7 @@ export default function Products() {
                         </ul>
 
                         <Link
-                          href="/contact"
+                          href={`/contact?product=${encodeURIComponent(product.name)}`}
                           className="brand-gradient group/btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-lg hover:shadow-brand-600/30"
                         >
                           Request Quote
@@ -222,6 +205,43 @@ export default function Products() {
                 )
               })}
             </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="mt-12 flex items-center justify-center gap-2">
+                <button
+                  onClick={() => goTo(Math.max(1, page - 1))}
+                  disabled={page === 1}
+                  aria-label="Previous page"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-600 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => goTo(n)}
+                    aria-label={`Page ${n}`}
+                    aria-current={n === page ? 'page' : undefined}
+                    className={
+                      n === page
+                        ? 'brand-gradient h-10 w-10 rounded-lg text-sm font-semibold text-white shadow-sm'
+                        : 'h-10 w-10 rounded-lg border border-slate-200 text-sm font-semibold text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-600'
+                    }
+                  >
+                    {n}
+                  </button>
+                ))}
+                <button
+                  onClick={() => goTo(Math.min(totalPages, page + 1))}
+                  disabled={page === totalPages}
+                  aria-label="Next page"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-600 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            )}
           </div>
         </section>
 

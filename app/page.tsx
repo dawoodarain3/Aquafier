@@ -85,8 +85,8 @@ export default function Home() {
         </section>
 
         {/* Quick Stats Section */}
-        <section className="bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 -mt-2">
+        <section className="bg-white -mt-0.5 pt-16 md:pt-20 pb-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {stats.map((s) => (
                 <div

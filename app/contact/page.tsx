@@ -3,11 +3,32 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Toast } from '@/components/toast'
-import { Phone, Mail, MapPin, Droplets } from 'lucide-react'
-import { useState } from 'react'
+import { QuoteModal } from '@/components/quote-modal'
+import { Phone, Mail, MapPin, Droplets, MessageCircle } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { whatsappLink } from '@/lib/site'
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [subject, setSubject] = useState('')
+  const [quoteProduct, setQuoteProduct] = useState<string | null>(null)
+  const [showQuote, setShowQuote] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // If the visitor arrived from a product "Request Quote" link, open the choice modal
+  useEffect(() => {
+    const product = new URLSearchParams(window.location.search).get('product')
+    if (product) {
+      setQuoteProduct(product)
+      setSubject(`Quote request: ${product}`)
+      setShowQuote(true)
+    }
+  }, [])
+
+  const scrollToForm = () => {
+    setShowQuote(false)
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -38,6 +59,7 @@ export default function Contact() {
       if (response.ok) {
         setStatus('success')
         form.reset()
+        setSubject('')
       } else {
         setStatus('error')
       }
@@ -74,14 +96,14 @@ export default function Contact() {
         {/* Contact Info Cards */}
         <section className="py-16 md:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-900/5">
                 <div className="brand-gradient flex h-14 w-14 items-center justify-center rounded-xl shadow-md shadow-brand-600/20">
                   <Mail className="text-white" size={26} />
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-slate-900">Email</h3>
                 <p className="mt-1 text-sm text-slate-500">Send us your query anytime</p>
-                <a href="mailto:aquafiersolution@gmail.com" className="mt-3 inline-block font-semibold text-brand-600 hover:text-brand-700">
+                <a href="mailto:aquafiersolution@gmail.com" className="mt-3 inline-block break-all font-semibold text-brand-600 hover:text-brand-700">
                   aquafiersolution@gmail.com
                 </a>
               </div>
@@ -96,6 +118,22 @@ export default function Contact() {
                   +92 339 2004842
                 </a>
               </div>
+
+              <a
+                href={whatsappLink('Hi Aquafier, I have an enquiry about your water treatment solutions.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-900/5"
+              >
+                <div className="brand-gradient flex h-14 w-14 items-center justify-center rounded-xl shadow-md shadow-brand-600/20">
+                  <MessageCircle className="text-white" size={26} />
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-slate-900">WhatsApp</h3>
+                <p className="mt-1 text-sm text-slate-500">Chat with us instantly</p>
+                <span className="mt-3 inline-flex items-center gap-1 font-semibold text-brand-600 group-hover:text-brand-700">
+                  Message us +92 339 2004842
+                </span>
+              </a>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-900/5">
                 <div className="brand-gradient flex h-14 w-14 items-center justify-center rounded-xl shadow-md shadow-brand-600/20">
@@ -122,7 +160,7 @@ export default function Contact() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="rounded-3xl border border-slate-200 bg-white p-8 md:p-10 shadow-sm">
+            <form ref={formRef} onSubmit={handleSubmit} className="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-8 md:p-10 shadow-sm">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label htmlFor="name" className="mb-2 block text-sm font-semibold text-slate-800">Full Name *</label>
@@ -138,7 +176,16 @@ export default function Contact() {
                 </div>
                 <div>
                   <label htmlFor="subject" className="mb-2 block text-sm font-semibold text-slate-800">Subject *</label>
-                  <input type="text" id="subject" name="subject" required className={inputClass} placeholder="What is this about?" />
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    required
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className={inputClass}
+                    placeholder="What is this about?"
+                  />
                 </div>
               </div>
 
@@ -174,6 +221,15 @@ export default function Contact() {
                   or email <a href="mailto:aquafiersolution@gmail.com" className="font-semibold text-white underline">aquafiersolution@gmail.com</a>
                 </p>
                 <p className="text-sm text-brand-200">Available for consultations and inquiries all over Lahore.</p>
+                <a
+                  href={whatsappLink('Hi Aquafier, I need assistance with water treatment.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-lg transition-all hover:bg-brand-50"
+                >
+                  <MessageCircle size={18} />
+                  Chat on WhatsApp
+                </a>
               </div>
             </div>
           </div>
@@ -191,6 +247,13 @@ export default function Contact() {
             : "Thanks for reaching out. We'll respond within 24 hours."
         }
         onClose={() => setStatus('idle')}
+      />
+
+      <QuoteModal
+        open={showQuote}
+        productName={quoteProduct}
+        onClose={() => setShowQuote(false)}
+        onChooseForm={scrollToForm}
       />
     </>
   )

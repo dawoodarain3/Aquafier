@@ -2,10 +2,18 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Cookie } from 'lucide-react'
+
+// Legal pages must stay readable, so the blocking modal is hidden on them
+// (the modal links to the Privacy Policy, so it must not block it).
+const EXEMPT_PATHS = ['/privacy-policy', '/cookie-policy', '/terms-of-service']
 
 export function CookieConsent() {
   const [showConsent, setShowConsent] = useState(false)
+  const pathname = usePathname()
+
+  const visible = showConsent && !EXEMPT_PATHS.includes(pathname)
 
   useEffect(() => {
     const hasConsent = localStorage.getItem('cookieConsent')
@@ -14,23 +22,23 @@ export function CookieConsent() {
     }
   }, [])
 
-  // Lock background scroll while the modal blocks the screen
+  // Lock background scroll only while the modal is actually visible
   useEffect(() => {
-    if (showConsent) {
+    if (visible) {
       const original = document.body.style.overflow
       document.body.style.overflow = 'hidden'
       return () => {
         document.body.style.overflow = original
       }
     }
-  }, [showConsent])
+  }, [visible])
 
   const handleChoice = (value: 'all' | 'essential') => {
     localStorage.setItem('cookieConsent', value)
     setShowConsent(false)
   }
 
-  if (!showConsent) return null
+  if (!visible) return null
 
   return (
     <div
